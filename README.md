@@ -1,59 +1,108 @@
 # AI × Healthcare Intelligence
 
-**给关注医疗 AI 的人，每天一份能追溯到原文的中文简报。**
+**每天用三分钟，读懂全球 AI 与医疗领域值得追踪的新进展。**
 
-[复制每日订阅指令](prompts/daily.txt) · [阅读真实论文样刊](examples/brief.md) · [查看 Skill](skills/ai-healthcare-intelligence/SKILL.md) · [MIT](LICENSE)
+[复制每日订阅 Prompt](prompts/daily.txt)　·　[看一份简报](examples/brief.md)　·　[安装 Agent Skill](#安装-agent-skill)　·　[MIT License](LICENSE)
 
-一项研究发现，可使用 AI 的医生在模拟病例中的推理评分中位数为 76%，常规组为 74%。这项结果足以支持医院上线吗？
+我做这个项目，起初是为了回答一个每天都会遇到的问题。
 
-先看差异有多大、估计有多准，再看研究究竟测了什么。这个项目把这套读论文的方法用在每天的全球 AI 资讯里。每期最多五条，包含一条可验证的工作建议。证据不足时，允许空刊。
+看完一篇论文、一场模型发布会，或者一家医院的 AI 试点报道，**今天看到的这些信息，有哪些值得我改变原来的判断？**
 
-> **样刊节选**　50 名医生参加的随机试验中，两组诊断推理评分中位数相差 2 个百分点，估计差异的 95% 置信区间为 −4 到 8 个百分点。试验未直接测量患者处置。下一项实验可以记录医生看过 AI 建议后，哪些题改对了，哪些题反而改错了。[阅读来源与实验设计](examples/brief.md)
+比如，急诊 AI 能提前识别高风险患者。读到这里，我还想知道，医生什么时候看到了提示？有没有提前复评？患者最终有没有更早得到处置？
 
-## 选择使用方式
+这些问题，决定了我会不会继续读这篇论文，也决定了下一版产品要记录哪些数据。
 
-### 我想每天收到简报
+我把这套筛选和追问的方法整理成了一份可以直接复制的 **Prompt**，以及一个支持日报、周报和论文精读的 **Agent Skill**。你可以沿用我的关注方向，也可以从自己的研究问题出发。
 
-1. 打开 [每日订阅指令](prompts/daily.txt)，复制全文，发送给支持联网检索和定时任务的 ChatGPT。
-2. 核对任务已启用、下次运行时间和时区。默认北京时间每天 08:00，在设置中选择推送或邮件。[官方任务说明](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
-3. 仅想试读时，复制「每日编辑要求」及以下内容，开头加上「请按以下要求生成今天的简报」。
+## 每天会收到什么？
 
-### 我使用支持 SKILL.md 的 Agent
+简报覆盖大模型、Agent、医疗 AI 与数字医疗。每期最多 5 条，附原文、日期和证据局限。最后用「今日判断」概括最值得关注的变化，用「精读推荐」指出值得花时间看的具体章节或图表。
 
-下载本项目，将 [ai-healthcare-intelligence](skills/ai-healthcare-intelligence/) 整个目录复制到宿主的技能目录，保留 agents 和 references。启用联网搜索与网页读取。调度、通知和长期存储由宿主提供。本项目不运行后台服务。
+下面是一条根据真实论文整理的历史样例。
 
-在支持项目技能的 Codex 工作区，进入本仓库根目录后执行以下命令。若目标已存在，请先检查已有版本。
+> **给医生提供大模型，能提高诊断推理评分吗？**
+>
+> 50 名医生参加了一项随机试验。在模拟病例中，可使用大模型组的诊断推理评分中位数为 76%，常规资源组为 74%。估计差异为 2 个百分点，95% 置信区间为 −4 至 8 个百分点，未观察到统计学显著改善。
+>
+> **这项研究能告诉我们什么？** 在这次试验中，医生获得工具使用权后，尚不能确定评分是否提高。研究也没有测量真实患者的处置结果。
+>
+> **下一步可以怎么验证？** 让医生先提交独立判断，再看 AI 建议。分别记录有多少错误被纠正，又有多少原本正确的判断被改错。总分接近时，这两种变化可能相互抵消。
+>
+> [论文原文 · JAMA Network Open · 2024-10-28](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2825395/)　·　[查看完整样刊与实验设计](examples/brief.md)
+
+## 用 ChatGPT 订阅每日简报
+
+1. 打开 **[每日订阅 Prompt](prompts/daily.txt)**，复制全文，粘贴到自己的 ChatGPT 新对话中发送。
+2. 先读当期试刊，再检查任务列表中是否出现「AI × 医疗每日简报」。默认每天北京时间 **08:00** 运行，周末照常。
+3. 在「设置 → 通知」中选择推送或邮件。需要调整时间时，可以直接在原对话中提出。[查看定时任务说明](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
+
+只想先看一期？复制 Prompt 中从「每日编辑要求」开始的内容，在最前面加一句「请按以下要求生成今天的简报」。
+
+获取最新资讯需要联网检索。自动发送还需要账号支持定时任务。GitHub 仓库提供指令和文件，订阅在你自己的账号里运行。
+
+## 让简报跟着你的问题走
+
+在订阅指令末尾加一句你正在研究的问题，或者在原对话里说「把下面这条偏好加入现有任务」。
+
+| 关注方向 | 可以直接复制的偏好 |
+| --- | --- |
+| 医疗产品 | 优先看医院实际部署。请告诉我 AI 改变了谁的哪一步操作，以及怎样验证患者有没有受益。 |
+| 大模型与 Agent | 重点看多轮问诊。模型少问了几轮时，请检查它有没有漏掉危险信号，并报告延迟和成本。 |
+| 临床研究 | 优先纳入有对照的前瞻性研究。保留阴性结果，写清绝对差异、置信区间和随访时间。 |
+| 医学教育 | 重点追踪撤除 AI 辅助后的独立考核。尤其关注学生能否把学到的方法用到陌生病例上。 |
+
+### 一周后，哪些判断值得更新？
+
+把[追踪清单](examples/watchlist.md)复制到私人笔记，记下「我现在怎么看」和「什么证据会让我改变看法」。下次把清单交给 Agent，试着这样问：
+
+> 对照这份清单，回顾过去 7 天的研究。只列出会改变原判断的新证据，说明哪一点变了、还缺什么，并把更新后的清单发给我。
+
+跨期追踪需要能读取历史记录或你提供的清单。请将个人笔记保存在私人空间，避免上传患者信息和机构内部资料。
+
+## 安装 Agent Skill
+
+如果你使用支持 `SKILL.md` 的 Agent，将 [ai-healthcare-intelligence](skills/ai-healthcare-intelligence/) 整个文件夹放入对应的技能目录，保留 `agents/` 和 `references/`。
+
+<details>
+<summary><strong>Codex 用户安装到当前项目</strong></summary>
+
+先[下载并解压本仓库](https://github.com/yawen666/AI-Healthcare-Intelligence/archive/refs/heads/main.zip)，在解压后的仓库根目录运行以下命令。需要支持 POSIX shell 的终端。已有同名目录时，命令会停止，保留原版本。
 
 ```sh
-mkdir -p .agents/skills
-test ! -e .agents/skills/ai-healthcare-intelligence && cp -R skills/ai-healthcare-intelligence .agents/skills/
+(
+  set -eu
+  dest=".agents/skills/ai-healthcare-intelligence"
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    echo "已存在同名技能，请先检查现有版本。"
+    exit 1
+  fi
+  mkdir -p .agents/skills
+  cp -R "skills/ai-healthcare-intelligence" "$dest"
+)
 ```
 
-在该工作区新开对话，试试下面任意一句。
+</details>
 
-| 用途 | 直接发送 |
-|---|---|
-| 每日简报 | 用 $ai-healthcare-intelligence 生成今天的简报。急诊预警优先，最多三条。 |
-| 每周追踪 | 用 $ai-healthcare-intelligence 追踪过去七天的问诊 Agent 研究，关注危险信号遗漏与提前结束。 |
-| 单篇精读 | 用 $ai-healthcare-intelligence 精读 DOI 10.1001/jamanetworkopen.2024.40969。如何验证 AI 改变了医生判断？ |
-| 医学教育 | 用 $ai-healthcare-intelligence 查找最近一个月撤除 AI 辅助后仍评估学生独立表现的研究。 |
+在已启用该技能的工作区新开对话，任选一条试用。
 
-## 让下一期更贴合你的工作
+```text
+用 $ai-healthcare-intelligence 生成今天的简报。只看过去 24 小时，最多 3 条。
+```
 
-复制[追踪清单](examples/watchlist.md)到私人笔记。写下你关心的问题、目前的判断，以及哪种证据会改变它。下次附上清单，让 Agent 对照旧结论。历史不可见时，只能在当期去重。
+```text
+用 $ai-healthcare-intelligence 做本周专题，追踪问诊 Agent 何时决定结束追问，比较各研究如何定义漏问。
+```
 
-例如，若关心急诊预警，先确定分母是否包括系统漏掉的高风险患者，再区分医生看到提示、确认风险、开出医嘱和完成处置。[查看指标设计](skills/ai-healthcare-intelligence/references/evidence.md)
+```text
+用 $ai-healthcare-intelligence 精读 DOI 10.1001/jamanetworkopen.2024.40969，分析研究设计能回答哪些人机协作问题。
+```
 
-## 质量与贡献
+## 选题与核验原则
 
-欢迎提交公开来源、反例和改进建议。报告错误时请附原文链接、具体段落和建议修正，勿上传患者信息或内部材料。提交前可用以下问题检查结果。
+- **看原始来源。** 优先检索中英文论文、技术报告、产品文档和监管公告，标明预印本、厂商自测或仅可见摘要等限制。
+- **看新增信息。** 默认先查过去 24 小时，必要时回溯 7 天并注明日期。同一事件合并报道，缺少可靠更新时可以空刊。
+- **看实际测量的结果。** 区分离线测试、模拟实验、真实部署和患者结局。将研究发现与编辑提出的验证建议分开呈现。[查看证据与指标指南](skills/ai-healthcare-intelligence/references/evidence.md)
 
-- 同一论文有新闻和期刊两个版本，是否合并并优先链接原文？
-- 只有厂商自测时，能否明确说明尚缺独立复现？
-- 严格限定 24 小时且无更新时，能否返回空刊？断网时能否单独说明检索失败？
+欢迎通过 [Issues](https://github.com/yawen666/AI-Healthcare-Intelligence/issues) 分享值得长期追踪的问题、遗漏的研究或需要纠正的解读。纠错时请附原文链接和相关段落。
 
-输出仅供研究与产品讨论。重要结论请自行核对原始证据，不用于个体诊疗。MIT 许可适用于项目原创内容，外部论文与图表权利归原作者所有。
-
----
-
-**English** · An open Agent Skill for source-checked AI and healthcare briefs, weekly evidence tracking and paper reviews. Copy the skill folder into your agent’s skills directory and request an English briefing. Web access is required for current updates. Scheduling and persistent history depend on your host.
+内容供研究与产品讨论，重要结论请核对原始来源。项目原创内容采用 [MIT 许可证](LICENSE)，外部论文与图表的权利归原作者所有。
