@@ -1,4 +1,4 @@
 interface:
   display_name: "AI × Healthcare Intelligence"
-  short_description: "筛选全球 AI 与医疗研究，核验原文，提炼可验证的产品与科研建议"
-  default_prompt: "用 $ai-healthcare-intelligence 生成今天的中文简报，重点看真实临床效果。"
+  short_description: "按你的问题筛选全球 AI 与医疗动态，核对原文，解释进展与局限"
+  default_prompt: "用 $ai-healthcare-intelligence 生成今天的 AI 与医疗简报，附原文和每条进展值得关注的原因。"
